@@ -1,0 +1,13 @@
+# Service: fraud-detection
+# Owner: team-payments
+# Base image updates are tracked in the platform changelog
+ARG BUILD_DATE
+FROM eclipse-temurin:21.0.2_13-jre-jammy
+LABEL org.opencontainers.image.title="fraud-detection"
+ENV JAVA_OPTS="-Xms256m -Xmx512m"
+WORKDIR /opt/app
+COPY target/fraud-detection.jar /opt/app/fraud-detection.jar
+RUN mkdir -p /opt/app/logs
+USER 10001
+EXPOSE 8080
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS -jar /opt/app/fraud-detection.jar"]

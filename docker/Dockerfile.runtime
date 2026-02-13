@@ -1,0 +1,13 @@
+# syntax=docker/dockerfile:1
+# Service: fraud-detection
+# Owner: team-payments
+ARG JDK_VERSION=21
+FROM eclipse-temurin:${JDK_VERSION}-jre
+LABEL org.opencontainers.image.title="fraud-detection"
+ENV JAVA_OPTS="-Xms256m -Xmx512m"
+WORKDIR /opt/app
+COPY target/fraud-detection.jar /opt/app/fraud-detection.jar
+RUN mkdir -p /opt/app/logs
+USER 10001
+EXPOSE 8080
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS -jar /opt/app/fraud-detection.jar"]
