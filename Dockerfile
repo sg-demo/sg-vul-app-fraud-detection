@@ -2,7 +2,7 @@
 # Service: fraud-detection
 # Owner: team-payments
 ARG APP_VERSION=3.4.0
-FROM eclipse-temurin:21.0.5_11-jdk-jammy AS build
+FROM eclipse-temurin:21.0.8_9-jdk-noble AS build
 WORKDIR /src
 COPY . .
 RUN ./mvnw -B -q -DskipTests package

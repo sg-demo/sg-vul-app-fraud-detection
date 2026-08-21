@@ -2,7 +2,7 @@
 # Owner: team-payments
 # Base image updates are tracked in the platform changelog
 ARG BUILD_DATE
-FROM eclipse-temurin:21.0.2_13-jre-jammy
+FROM eclipse-temurin:21-jre
 LABEL org.opencontainers.image.title="fraud-detection"
 ENV JAVA_OPTS="-Xms256m -Xmx512m"
 WORKDIR /opt/app
