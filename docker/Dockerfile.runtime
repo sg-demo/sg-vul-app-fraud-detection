@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Service: fraud-detection
 # Owner: team-payments
-ARG JDK_VERSION=21
+ARG JDK_VERSION=21.0.13.1_2
 FROM eclipse-temurin:${JDK_VERSION}-jre
 LABEL org.opencontainers.image.title="fraud-detection"
 ENV JAVA_OPTS="-Xms256m -Xmx512m"
